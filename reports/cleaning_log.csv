@@ -1,0 +1,16 @@
+table,step,rows_affected
+orders,Rows loaded,99441
+orders,Removed orders outside Jan 2017 - Aug 2018 (incomplete months),349
+orders,Courier pickup date earlier than purchase date: pickup date set to blank,166
+orders,"Marked 'delivered' but no delivery date: kept, excluded from delivery-time measures",8
+orders,Not 'delivered' but has a delivery date: status left as is,1
+products,Added English names for 2 categories missing from the translation file,2
+products,Products with no category: set to 'unknown',610
+products,Renamed misspelt columns 'lenght' to 'length',2
+customers,City names changed to title case,99441
+customers,customer_id rows that belong to a person with more than one order (kept; used for repeat rate),6342
+orders,"Orders with no items (mostly 'unavailable' or 'canceled'): kept for status counts, no sales value",739
+payments,Payment type 'not_defined' removed,2
+reviews,Orders with more than one review: kept the latest review only,549
+orders,Rows saved to data/clean/orders.csv,99092
+order_items,Rows saved to data/clean/order_items.csv,112279
