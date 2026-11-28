@@ -1,10 +1,17 @@
-# DAX measures
+# Power BI data model and DAX measures
 
-Create these in Power BI Desktop: in the Data pane, right-click the `orders` table, choose **New measure**, and paste one measure at a time. Then put them all in a display folder called "KPIs" so they are easy to find.
+The model loads four tables from `data/clean/` (`orders`, `order_items`, `products`, `sellers`) plus a calendar table, as a star schema:
+
+| From (one side) | To (many side) |
+|---|---|
+| `Calendar[Date]` | `orders[order_date]` |
+| `orders[order_id]` | `order_items[order_id]` |
+| `products[product_id]` | `order_items[product_id]` |
+| `sellers[seller_id]` | `order_items[seller_id]` |
+
+All measures sit on the `orders` table in a "KPIs" display folder.
 
 ## Date table
-
-Choose **Modeling > New table** and paste:
 
 ```DAX
 Calendar =
@@ -18,7 +25,7 @@ ADDCOLUMNS (
 )
 ```
 
-Then right-click `Calendar`, choose **Mark as date table**, and pick the `Date` column. Sort `Weekday` by `Weekday No` (select the column, then Column tools > Sort by column).
+`Calendar` is marked as the date table, and `Weekday` is sorted by `Weekday No`.
 
 ## Sales
 
@@ -111,11 +118,11 @@ CALCULATE (
 )
 ```
 
-Use `Item Revenue` (not `Revenue`) in any visual that is split by product category or seller, because an order can contain items from several categories.
+`Item Revenue` is used instead of `Revenue` in visuals split by product category or seller, because one order can contain items from several categories.
 
-## Expected values (whole period, no filters)
+## Values for the whole period (no filters)
 
-Use these to check the measures are right.
+These match the SQL results in `outputs/sql_results/`.
 
 | Measure | Value |
 |---|---|

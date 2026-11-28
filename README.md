@@ -1,6 +1,6 @@
 # E-commerce Sales Analysis (Olist, Brazil)
 
-An end-to-end data analyst project on about 100,000 real orders from Olist, a Brazilian online marketplace: cleaning in Python, business questions in SQL, and dashboards in Excel and Power BI.
+An end-to-end data analyst project on about 100,000 real orders from Olist, a Brazilian online marketplace: cleaning in Python, business questions in SQL, an Excel dashboard and a Power BI data model.
 
 ![Monthly revenue](reports/figures/01_monthly_revenue.png)
 
@@ -71,9 +71,9 @@ Every step, with the number of rows affected, is in [reports/cleaning_log.csv](r
 ### 4. Analysis (Python)
 [notebooks/ecommerce_sales_analysis.ipynb](notebooks/ecommerce_sales_analysis.ipynb) works through the same questions in pandas and makes the charts in `reports/figures/`.
 
-### 5. Dashboards
+### 5. Dashboard and Power BI model
 * **Excel:** [dashboard/Olist_Sales_Dashboard.xlsx](dashboard/Olist_Sales_Dashboard.xlsx). KPI cards and five charts, filtered by Year and State dropdowns. Everything is SUMIFS and COUNTIFS formulas over summary tables, so it updates when a filter changes.
-* **Power BI:** star schema (orders and order items as facts, plus calendar, products and sellers) with DAX measures and slicers. Measures: [powerbi/DAX_measures.md](powerbi/DAX_measures.md). Layout: [powerbi/POWERBI_GUIDE.md](powerbi/POWERBI_GUIDE.md).
+* **Power BI:** star schema data model (orders and order items as facts; calendar, products and sellers as dimensions) and the DAX measures behind each KPI: [powerbi/DAX_measures.md](powerbi/DAX_measures.md).
 
 ## How to run it
 
@@ -102,7 +102,7 @@ ecommerce-sales-analysis/
 ├── outputs/sql_results/  # result of each query
 ├── notebooks/            # analysis and charts in pandas
 ├── dashboard/            # Excel dashboard
-├── powerbi/              # DAX measures and build guide
+├── powerbi/              # Power BI data model and DAX measures
 ├── reports/              # cleaning log and figures
 └── docs/                 # KPI definitions and data dictionary
 ```
