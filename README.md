@@ -104,7 +104,7 @@ ecommerce-sales-analysis/
 ├── dashboard/            # Excel dashboard
 ├── powerbi/              # DAX measures and build guide
 ├── reports/              # cleaning log and figures
-└── docs/                 # KPI definitions, data dictionary, interview prep
+└── docs/                 # KPI definitions and data dictionary
 ```
 
 ## Limitations
